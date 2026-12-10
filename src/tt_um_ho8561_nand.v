@@ -16,7 +16,7 @@ module tt_um_ho8561_nand (
     input  wire       rst_n     // reset_n - low to reset
 );
     wire A = ui_in[0];
-    wire B = ui_in[1]:
+    wire B = ui_in[1];
     wire Yd;
     wire Y;
 
