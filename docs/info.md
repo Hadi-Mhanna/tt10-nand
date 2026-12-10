@@ -1,23 +1,34 @@
-<!---
 
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
 
 ## How it works
 
-A NAND gate takes in 2 inputs, A and B, and gives and output Y. Y is only true when at least one of A or B is false.
+A NAND gate takes two inputs, A and B, and produces one output, Y.
+
+The NAND gate performs an AND operation on the two inputs and then inverts the result.
+
+The Boolean expression is:
+
+Y = ~(A & B)
+
+The output Y is HIGH (1) whenever at least one of the inputs is LOW (0). The output is LOW (0) only when both inputs are HIGH (1).
+
+The inputs A and B are connected to ui_in[0] and ui_in[1], respectively. The output Y is connected to uo_out[0].
 
 ## How to test
 
-Try different combinations of A and B, Y should always be 1 unless A and B are both 1.
-Explain how to use your project
+The NAND gate is tested using a Cocotb testbench.
+
+The testbench applies all four possible combinations of inputs A and B and checks whether the output matches the expected NAND gate truth table.
+
+| A | B | Expected Y |
+|---|---|---|
+| 0 | 0 | 1 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+If all four tests pass, the NAND gate is functioning correctly.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
-
-None
+No external hardware is required.
